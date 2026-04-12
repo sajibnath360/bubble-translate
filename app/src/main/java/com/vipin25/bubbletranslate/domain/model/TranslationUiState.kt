@@ -1,0 +1,9 @@
+package com.vipin25.bubbletranslate.domain.model
+
+sealed class TranslationUiState {
+    object Idle : TranslationUiState()
+    object Loading : TranslationUiState()
+    data class Success(val translation: String, val originalText: String) : TranslationUiState()
+    data class Error(val message: String) : TranslationUiState()
+    object ModelDownloading : TranslationUiState()
+}
