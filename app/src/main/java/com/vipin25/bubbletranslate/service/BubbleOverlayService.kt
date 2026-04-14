@@ -145,5 +145,28 @@ class BubbleOverlayService : Service() {
         overlayLifecycleOwner.destroy()
     }
 
+    override fun onStartCommand(intent: Intent?, flags: Int, startId: Int): Int {
+        val action = intent?.action
+        val text = intent?.getStringExtra(EXTRA_TEXT) ?: ""
+
+        if (text.isNotBlank()) {
+            when (action) {
+                ACTION_TRANSLATE -> {
+                    DependencyProvider.viewModel(applicationContext).translate(text)
+                }
+                ACTION_CHECK_LINK -> {
+                    DependencyProvider.viewModel(applicationContext).checkLink(text)
+                }
+            }
+        }
+        return super.onStartCommand(intent, flags, startId)
+    }
+
     override fun onBind(intent: Intent?): IBinder? = null
+
+    companion object {
+        const val ACTION_TRANSLATE = "com.vipin25.bubbletranslate.ACTION_TRANSLATE"
+        const val ACTION_CHECK_LINK = "com.vipin25.bubbletranslate.ACTION_CHECK_LINK"
+        const val EXTRA_TEXT = "extra_text"
+    }
 }

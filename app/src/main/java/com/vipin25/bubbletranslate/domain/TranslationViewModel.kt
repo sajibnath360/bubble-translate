@@ -81,6 +81,14 @@ class TranslationViewModel(
         textInputFlow.tryEmit(text)
     }
 
+    fun translate(text: String) {
+        onTextSelected(text)
+    }
+
+    fun checkLink(text: String) {
+        // Will be implemented in Phase B
+    }
+
     fun setLanguage(lang: String) {
         viewModelScope.launch {
             prefsDataStore?.setTargetLanguageTag(lang)
