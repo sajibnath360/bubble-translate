@@ -1,5 +1,7 @@
 package com.vipin25.bubbletranslate.domain
 
+import com.vipin25.bubbletranslate.domain.model.LinkCheckResult
+
 interface LinkCheckRepository {
-    // Placeholder for real logic coming in Mission C/D
+    suspend fun checkUrl(url: String): LinkCheckResult
 }

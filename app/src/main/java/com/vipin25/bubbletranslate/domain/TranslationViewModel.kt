@@ -104,9 +104,15 @@ class TranslationViewModel(
     fun checkLink(text: String) {
         viewModelScope.launch {
             _uiState.value = TranslationUiState.LinkScanning
-            // linkCheckRepository will be wired in Mission C
-            // for now emit a placeholder LinkSafe
-            _uiState.value = TranslationUiState.LinkSafe(text, listOf("Placeholder"))
+            val result = linkCheckRepo.checkUrl(text)
+            _uiState.value = when (result.verdict) {
+                com.vipin25.bubbletranslate.domain.model.Verdict.SAFE -> TranslationUiState.LinkSafe(
+                    result.url,
+                    result.signals.map { it.detail }
+                )
+                com.vipin25.bubbletranslate.domain.model.Verdict.SUSPICIOUS -> TranslationUiState.LinkSuspicious(result.url, result.signals)
+                com.vipin25.bubbletranslate.domain.model.Verdict.PHISHING -> TranslationUiState.LinkDangerous(result.url, result.signals)
+            }
         }
     }
 
