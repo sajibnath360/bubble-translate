@@ -26,7 +26,7 @@ object DependencyProvider {
             override fun <T : ViewModel> create(modelClass: Class<T>): T {
                 return TranslationViewModel(
                     repository = MlKitTranslationRepository(),
-                    linkCheckRepo = com.vipin25.bubbletranslate.data.NoOpLinkCheckRepository(),
+                    linkCheckRepo = com.vipin25.bubbletranslate.data.HeuristicLinkCheckRepository(),
                     urlDetector = com.vipin25.bubbletranslate.data.AndroidUrlDetector(),
                     prefsDataStore = prefsDataStore!!
                 ) as T
