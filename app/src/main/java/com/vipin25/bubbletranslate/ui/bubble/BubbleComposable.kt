@@ -1,5 +1,6 @@
 package com.vipin25.bubbletranslate.ui.bubble
 
+import androidx.compose.animation.core.*
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -14,6 +15,7 @@ import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
@@ -27,15 +29,22 @@ fun BubbleComposable(
     onDismiss: () -> Unit,
     onLanguageChange: (String) -> Unit
 ) {
-    if (uiState is TranslationUiState.Success || uiState is TranslationUiState.Error) {
-        val translated = if (uiState is TranslationUiState.Success) uiState.translation else (uiState as TranslationUiState.Error).message
-        val original = if (uiState is TranslationUiState.Success) uiState.originalText else ""
-        TranslationCard(
-            originalText = original,
-            translatedText = translated,
-            onDismiss = onDismiss,
-            onLanguageChange = onLanguageChange
-        )
+    val isOverlayCard = uiState is TranslationUiState.Success || uiState is TranslationUiState.Error
+    val isLinkCard = uiState is TranslationUiState.LinkSafe || uiState is TranslationUiState.LinkSuspicious || uiState is TranslationUiState.LinkDangerous
+
+    if (isOverlayCard || isLinkCard) {
+        if (isOverlayCard) {
+            val translated = if (uiState is TranslationUiState.Success) uiState.translation else (uiState as TranslationUiState.Error).message
+            val original = if (uiState is TranslationUiState.Success) uiState.originalText else ""
+            TranslationCard(
+                originalText = original,
+                translatedText = translated,
+                onDismiss = onDismiss,
+                onLanguageChange = onLanguageChange
+            )
+        } else {
+            LinkShieldCard(uiState, onDismiss)
+        }
     } else {
         val isDownloading = uiState is TranslationUiState.ModelDownloading
         Box(
@@ -53,6 +62,9 @@ fun BubbleComposable(
                             strokeWidth = 2.dp
                         )
                     }
+                }
+                is TranslationUiState.LinkScanning -> {
+                    ShieldScanningIndicator()
                 }
                 is TranslationUiState.ModelDownloading -> {
                     Column(
@@ -80,5 +92,26 @@ fun BubbleComposable(
                 }
             }
         }
+    }
+}
+
+@Composable
+fun ShieldScanningIndicator() {
+    val infiniteTransition = rememberInfiniteTransition()
+    val alpha by infiniteTransition.animateFloat(
+        initialValue = 0.3f,
+        targetValue = 1f,
+        animationSpec = infiniteRepeatable(
+            animation = tween(800, easing = LinearEasing),
+            repeatMode = RepeatMode.Reverse
+        )
+    )
+    Box(modifier = Modifier.size(60.dp), contentAlignment = Alignment.Center) {
+        Icon(
+            imageVector = Icons.Default.Close,
+            contentDescription = "Scanning",
+            tint = Color.White.copy(alpha = alpha),
+            modifier = Modifier.size(32.dp)
+        )
     }
 }

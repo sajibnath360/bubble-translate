@@ -24,7 +24,12 @@ object DependencyProvider {
         return object : ViewModelProvider.Factory {
             @Suppress("UNCHECKED_CAST")
             override fun <T : ViewModel> create(modelClass: Class<T>): T {
-                return TranslationViewModel(MlKitTranslationRepository(), prefsDataStore!!) as T
+                return TranslationViewModel(
+                    repository = MlKitTranslationRepository(),
+                    linkCheckRepo = com.vipin25.bubbletranslate.data.HeuristicLinkCheckRepository(),
+                    urlDetector = com.vipin25.bubbletranslate.data.AndroidUrlDetector(),
+                    prefsDataStore = prefsDataStore!!
+                ) as T
             }
         }
     }

@@ -1,6 +1,7 @@
 package com.vipin25.bubbletranslate.domain
 
 import app.cash.turbine.test
+import com.vipin25.bubbletranslate.data.FakeLinkCheckRepository
 import com.vipin25.bubbletranslate.data.FakeTranslationRepository
 import com.vipin25.bubbletranslate.domain.model.TranslationUiState
 import kotlinx.coroutines.Dispatchers
@@ -31,7 +32,7 @@ class TranslationViewModelTest {
     @Test
     fun testInitialStateIsIdle() = runTest {
         val repository = FakeTranslationRepository(modelDownloaded = true)
-        val viewModel = TranslationViewModel(repository)
+        val viewModel = TranslationViewModel(repository, FakeLinkCheckRepository())
 
         viewModel.uiState.test {
             assertEquals(TranslationUiState.Idle, awaitItem())
@@ -42,7 +43,7 @@ class TranslationViewModelTest {
     @Test
     fun testLoadingToSuccess() = runTest {
         val repository = FakeTranslationRepository(modelDownloaded = true)
-        val viewModel = TranslationViewModel(repository)
+        val viewModel = TranslationViewModel(repository, FakeLinkCheckRepository())
 
         viewModel.uiState.test {
             assertEquals(TranslationUiState.Idle, awaitItem())
@@ -60,7 +61,7 @@ class TranslationViewModelTest {
     @Test
     fun testLoadingToError() = runTest {
         val repository = FakeTranslationRepository(modelDownloaded = true, shouldFail = true)
-        val viewModel = TranslationViewModel(repository)
+        val viewModel = TranslationViewModel(repository, FakeLinkCheckRepository())
 
         viewModel.uiState.test {
             assertEquals(TranslationUiState.Idle, awaitItem())
@@ -78,7 +79,7 @@ class TranslationViewModelTest {
     @Test
     fun testModelDownloadingState() = runTest {
         val repository = FakeTranslationRepository(modelDownloaded = false)
-        val viewModel = TranslationViewModel(repository)
+        val viewModel = TranslationViewModel(repository, FakeLinkCheckRepository())
 
         viewModel.uiState.test {
             assertEquals(TranslationUiState.Idle, awaitItem())
@@ -96,7 +97,7 @@ class TranslationViewModelTest {
     @Test
     fun testDismissToIdle() = runTest {
         val repository = FakeTranslationRepository(modelDownloaded = true)
-        val viewModel = TranslationViewModel(repository)
+        val viewModel = TranslationViewModel(repository, FakeLinkCheckRepository())
 
         viewModel.uiState.test {
             assertEquals(TranslationUiState.Idle, awaitItem())
