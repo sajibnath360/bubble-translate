@@ -86,6 +86,36 @@ fun BubbleComposable(
                         }
                     }
                 }
+                is TranslationUiState.LinkSuspicious -> {
+                    Column(
+                        horizontalAlignment = Alignment.CenterHorizontally,
+                        modifier = Modifier.padding(16.dp)
+                    ) {
+                        Text(
+                            text = "Suspicious Link!\n${uiState.url}",
+                            color = Color.Yellow,
+                            modifier = Modifier.padding(top = 8.dp)
+                        )
+                        IconButton(onClick = onDismiss) {
+                            Icon(Icons.Default.Close, contentDescription = "Close", tint = Color.White)
+                        }
+                    }
+                }
+                is TranslationUiState.LinkDangerous -> {
+                    Column(
+                        horizontalAlignment = Alignment.CenterHorizontally,
+                        modifier = Modifier.padding(16.dp)
+                    ) {
+                        Text(
+                            text = "Phishing Detected!\n${uiState.url}",
+                            color = Color.Red,
+                            modifier = Modifier.padding(top = 8.dp)
+                        )
+                        IconButton(onClick = onDismiss) {
+                            Icon(Icons.Default.Close, contentDescription = "Close", tint = Color.White)
+                        }
+                    }
+                }
                 is TranslationUiState.ModelDownloading -> {
                     Column(
                         horizontalAlignment = Alignment.CenterHorizontally,
