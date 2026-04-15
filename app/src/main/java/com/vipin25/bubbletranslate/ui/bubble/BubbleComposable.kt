@@ -29,15 +29,22 @@ fun BubbleComposable(
     onDismiss: () -> Unit,
     onLanguageChange: (String) -> Unit
 ) {
-    if (uiState is TranslationUiState.Success || uiState is TranslationUiState.Error) {
-        val translated = if (uiState is TranslationUiState.Success) uiState.translation else (uiState as TranslationUiState.Error).message
-        val original = if (uiState is TranslationUiState.Success) uiState.originalText else ""
-        TranslationCard(
-            originalText = original,
-            translatedText = translated,
-            onDismiss = onDismiss,
-            onLanguageChange = onLanguageChange
-        )
+    val isOverlayCard = uiState is TranslationUiState.Success || uiState is TranslationUiState.Error
+    val isLinkCard = uiState is TranslationUiState.LinkSafe || uiState is TranslationUiState.LinkSuspicious || uiState is TranslationUiState.LinkDangerous
+
+    if (isOverlayCard || isLinkCard) {
+        if (isOverlayCard) {
+            val translated = if (uiState is TranslationUiState.Success) uiState.translation else (uiState as TranslationUiState.Error).message
+            val original = if (uiState is TranslationUiState.Success) uiState.originalText else ""
+            TranslationCard(
+                originalText = original,
+                translatedText = translated,
+                onDismiss = onDismiss,
+                onLanguageChange = onLanguageChange
+            )
+        } else {
+            LinkShieldCard(uiState, onDismiss)
+        }
     } else {
         val isDownloading = uiState is TranslationUiState.ModelDownloading
         Box(
@@ -58,15 +65,6 @@ fun BubbleComposable(
                 }
                 is TranslationUiState.LinkScanning -> {
                     ShieldScanningIndicator()
-                }
-                is TranslationUiState.LinkSafe -> {
-                    LinkShieldCard(uiState, onDismiss)
-                }
-                is TranslationUiState.LinkSuspicious -> {
-                    LinkShieldCard(uiState, onDismiss)
-                }
-                is TranslationUiState.LinkDangerous -> {
-                    LinkShieldCard(uiState, onDismiss)
                 }
                 is TranslationUiState.ModelDownloading -> {
                     Column(

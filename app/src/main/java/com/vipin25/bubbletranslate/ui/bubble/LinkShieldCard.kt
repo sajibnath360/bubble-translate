@@ -30,6 +30,8 @@ import androidx.compose.material.icons.filled.Warning
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
+import androidx.compose.material3.Card
+import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.OutlinedButton
@@ -58,19 +60,22 @@ fun LinkShieldCard(
     uiState: TranslationUiState,
     onDismiss: () -> Unit
 ) {
-    Box(
+    Card(
         modifier = Modifier
-            .widthIn(min = 280.dp, max = 320.dp)
-            .heightIn(max = 400.dp)
-            .background(Color.White, RoundedCornerShape(16.dp))
-            .padding(16.dp)
+            .width(300.dp)
+            .padding(8.dp),
+        shape = RoundedCornerShape(12.dp),
+        elevation = CardDefaults.cardElevation(defaultElevation = 8.dp),
+        colors = CardDefaults.cardColors(containerColor = Color.White)
     ) {
-        Column(horizontalAlignment = Alignment.CenterHorizontally) {
-            Box(modifier = Modifier.fillMaxWidth(), contentAlignment = Alignment.TopEnd) {
+        Column(modifier = Modifier.padding(16.dp), horizontalAlignment = Alignment.CenterHorizontally) {
+            Row(verticalAlignment = Alignment.Top, modifier = Modifier.fillMaxWidth()) {
+                Spacer(modifier = Modifier.weight(1f))
                 IconButton(onClick = onDismiss, modifier = Modifier.size(24.dp)) {
-                    Icon(Icons.Default.Close, contentDescription = "Close", tint = Color.Gray)
+                    Icon(imageVector = Icons.Default.Close, contentDescription = "Close", tint = Color.Gray)
                 }
             }
+            Spacer(modifier = Modifier.height(4.dp))
             
             when (uiState) {
                 is TranslationUiState.LinkSafe -> SafeState(uiState)

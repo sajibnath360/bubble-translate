@@ -114,19 +114,31 @@ class HeuristicLinkCheckRepository : LinkCheckRepository {
 
     private fun checkTyposquat(url: String): RiskSignal? {
         val host = getHostSafe(url)
-        val parts = host.split(".")
-        if (parts.size < 2) return null
-        val registeredDomain = parts.takeLast(2).joinToString(".")
-        
+        if (host.isEmpty()) return null
+
         val targets = listOf("paypal.com", "amazon.com", "google.com", "apple.com", 
                              "microsoft.com", "facebook.com", "instagram.com", 
                              "netflix.com", "twitter.com", "linkedin.com")
                              
+        val labels = host.split("[.-]".toRegex())
+        
         for (target in targets) {
-            if (registeredDomain != target) {
-                val dist = levenshtein(registeredDomain, target)
-                if (dist in 1..2) {
-                    val brand = target.substringBeforeLast('.')
+            if (host.endsWith(target)) continue // valid match, not a typosquat
+            
+            val brand = target.substringBeforeLast('.')
+            
+            // Check FULL registered domain just in case
+            val parts = host.split(".")
+            if (parts.size >= 2) {
+                val registeredDomain = parts.takeLast(2).joinToString(".")
+                if (levenshtein(registeredDomain, target) in 1..2) {
+                    return RiskSignal(SignalType.TYPOSQUAT, "Possible typosquat of $brand", Weight.HIGH)
+                }
+            }
+            
+            // Check individual labels for close matches to the brand root
+            for (label in labels) {
+                if (label.length >= 3 && levenshtein(label, brand) in 1..2) {
                     return RiskSignal(SignalType.TYPOSQUAT, "Possible typosquat of $brand", Weight.HIGH)
                 }
             }
