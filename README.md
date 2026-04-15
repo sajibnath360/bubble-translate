@@ -1,5 +1,9 @@
 # BubbleTranslate
 
+# BubbleTranslate
+
+**[▶ Live Demo](https://vipinthakur25.github.io/bubble-translate/)**
+
 Translate any selected text and detect phishing links — instantly, entirely offline.
 
 BubbleTranslate is an Android app that shows a floating bubble whenever you select text in any app. Tap it to translate, or select a URL to instantly check if it's a phishing link. All processing runs on-device. No internet required. No data ever leaves your phone.
@@ -21,12 +25,6 @@ BubbleTranslate is an Android app that shows a floating bubble whenever you sele
 - **Privacy-first** — no analytics, no ads, no data collection of any kind
 - **Persistent preferences** — remembers your language pair across restarts
 - **Open source** — Apache 2.0
-
----
-
-## Screenshots
-
-_Coming soon_
 
 ---
 
