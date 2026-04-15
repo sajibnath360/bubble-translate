@@ -54,6 +54,38 @@ fun BubbleComposable(
                         )
                     }
                 }
+                is TranslationUiState.LinkScanning -> {
+                    Column(
+                        horizontalAlignment = Alignment.CenterHorizontally,
+                        modifier = Modifier.padding(16.dp)
+                    ) {
+                        CircularProgressIndicator(
+                            color = Color.White,
+                            modifier = Modifier.size(24.dp),
+                            strokeWidth = 2.dp
+                        )
+                        Text(
+                            text = "Scanning Link...",
+                            color = Color.White,
+                            modifier = Modifier.padding(top = 8.dp)
+                        )
+                    }
+                }
+                is TranslationUiState.LinkSafe -> {
+                    Column(
+                        horizontalAlignment = Alignment.CenterHorizontally,
+                        modifier = Modifier.padding(16.dp)
+                    ) {
+                        Text(
+                            text = "Checked:\n${uiState.url}",
+                            color = Color.White,
+                            modifier = Modifier.padding(top = 8.dp)
+                        )
+                        IconButton(onClick = onDismiss) {
+                            Icon(Icons.Default.Close, contentDescription = "Close", tint = Color.White)
+                        }
+                    }
+                }
                 is TranslationUiState.ModelDownloading -> {
                     Column(
                         horizontalAlignment = Alignment.CenterHorizontally,

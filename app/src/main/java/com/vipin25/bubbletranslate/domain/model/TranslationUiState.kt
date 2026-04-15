@@ -6,4 +6,6 @@ sealed class TranslationUiState {
     data class Success(val translation: String, val originalText: String) : TranslationUiState()
     data class Error(val message: String) : TranslationUiState()
     object ModelDownloading : TranslationUiState()
+    object LinkScanning : TranslationUiState()
+    data class LinkSafe(val url: String, val tags: List<String>) : TranslationUiState()
 }
