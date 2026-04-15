@@ -1,5 +1,6 @@
 package com.vipin25.bubbletranslate.ui.bubble
 
+import androidx.compose.animation.core.*
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -14,6 +15,7 @@ import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
@@ -55,66 +57,16 @@ fun BubbleComposable(
                     }
                 }
                 is TranslationUiState.LinkScanning -> {
-                    Column(
-                        horizontalAlignment = Alignment.CenterHorizontally,
-                        modifier = Modifier.padding(16.dp)
-                    ) {
-                        CircularProgressIndicator(
-                            color = Color.White,
-                            modifier = Modifier.size(24.dp),
-                            strokeWidth = 2.dp
-                        )
-                        Text(
-                            text = "Scanning Link...",
-                            color = Color.White,
-                            modifier = Modifier.padding(top = 8.dp)
-                        )
-                    }
+                    ShieldScanningIndicator()
                 }
                 is TranslationUiState.LinkSafe -> {
-                    Column(
-                        horizontalAlignment = Alignment.CenterHorizontally,
-                        modifier = Modifier.padding(16.dp)
-                    ) {
-                        Text(
-                            text = "Checked:\n${uiState.url}",
-                            color = Color.White,
-                            modifier = Modifier.padding(top = 8.dp)
-                        )
-                        IconButton(onClick = onDismiss) {
-                            Icon(Icons.Default.Close, contentDescription = "Close", tint = Color.White)
-                        }
-                    }
+                    LinkShieldCard(uiState, onDismiss)
                 }
                 is TranslationUiState.LinkSuspicious -> {
-                    Column(
-                        horizontalAlignment = Alignment.CenterHorizontally,
-                        modifier = Modifier.padding(16.dp)
-                    ) {
-                        Text(
-                            text = "Suspicious Link!\n${uiState.url}",
-                            color = Color.Yellow,
-                            modifier = Modifier.padding(top = 8.dp)
-                        )
-                        IconButton(onClick = onDismiss) {
-                            Icon(Icons.Default.Close, contentDescription = "Close", tint = Color.White)
-                        }
-                    }
+                    LinkShieldCard(uiState, onDismiss)
                 }
                 is TranslationUiState.LinkDangerous -> {
-                    Column(
-                        horizontalAlignment = Alignment.CenterHorizontally,
-                        modifier = Modifier.padding(16.dp)
-                    ) {
-                        Text(
-                            text = "Phishing Detected!\n${uiState.url}",
-                            color = Color.Red,
-                            modifier = Modifier.padding(top = 8.dp)
-                        )
-                        IconButton(onClick = onDismiss) {
-                            Icon(Icons.Default.Close, contentDescription = "Close", tint = Color.White)
-                        }
-                    }
+                    LinkShieldCard(uiState, onDismiss)
                 }
                 is TranslationUiState.ModelDownloading -> {
                     Column(
@@ -142,5 +94,26 @@ fun BubbleComposable(
                 }
             }
         }
+    }
+}
+
+@Composable
+fun ShieldScanningIndicator() {
+    val infiniteTransition = rememberInfiniteTransition()
+    val alpha by infiniteTransition.animateFloat(
+        initialValue = 0.3f,
+        targetValue = 1f,
+        animationSpec = infiniteRepeatable(
+            animation = tween(800, easing = LinearEasing),
+            repeatMode = RepeatMode.Reverse
+        )
+    )
+    Box(modifier = Modifier.size(60.dp), contentAlignment = Alignment.Center) {
+        Icon(
+            imageVector = Icons.Default.Close,
+            contentDescription = "Scanning",
+            tint = Color.White.copy(alpha = alpha),
+            modifier = Modifier.size(32.dp)
+        )
     }
 }
