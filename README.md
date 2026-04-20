@@ -1,7 +1,5 @@
 # BubbleTranslate
 
-# BubbleTranslate
-
 **[▶ Live Demo](https://vipinthakur25.github.io/bubble-translate/)**
 
 Translate any selected text and detect phishing links — instantly, entirely offline.
